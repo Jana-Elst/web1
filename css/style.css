@@ -1,0 +1,346 @@
+html {
+    box-sizing: border-box;
+}
+
+*,
+*:before,
+*:after {
+    box-sizing: inherit;
+}
+
+:root {
+    --color-white: #FFFFFF;
+    --color-black: #000000;
+
+    --color-neutral-40: #CBD5E1;
+    --color-neutral-60: #64748B;
+    --color-neutral-80: #334155;
+
+    --color-primary-30: #c5e1a5;
+    --color-primary-60: #8bc34a;
+    --color-primary-80: #689f38;
+    --color-primary-100: #33691e;
+
+    --font-size-xs: 0.5rem;
+    --font-size-s: 0.75rem;
+    --font-size-m: 1rem;
+    --font-size-l: 1.25rem;
+    --font-size-xl: 1.5rem;
+
+    --space-2xs: 0.25rem;
+    --space-xs: 0.5rem;
+    --space-s: 1rem;
+    --space-m: 1.5rem;
+    --space-l: 2rem;
+    --space-xl: 3rem;
+    --space-2xl: 5rem;
+}
+
+body {
+    font-family: 'Lato', sans-serif;
+    font-weight: 400;
+    font-size: var(--font-size-s);
+    color: var(--color-neutral-80);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: var(--color-primary-60);
+}
+
+h2 {
+    color: var(--color-black);
+    font-size: var(--font-size-xl);
+    font-weight: 400;
+    text-transform: uppercase;
+
+    margin-top: var(--space-2xs);
+    margin-bottom: var(--space-s);
+}
+
+h3 {
+    color: var(--color-black);
+    font-size: var(--font-size-l);
+    margin-top: var(--space-m);
+    margin-bottom: var(--space-s);
+}
+
+p {
+    font-size: var(--font-size-m);
+    line-height: 1.5;
+
+    margin-bottom: var(--space-2xs);
+    margin-top: var(--space-s);
+}
+
+strong {
+    background-color: var(--color-primary-60);
+    color: var(--color-white);
+    padding: 0 var(--space-2xs);
+}
+
+/* 
+- add font Lato via GoogleFonts: link in html head
+- set general font styling for website
+- all images have a maximum width of 100% and their proportions stay the same if they scale
+- the container is max 70rem wide and is centered in browser window
+
+*/
+
+/*visually-hidden is used to hide label in search*/
+.visually-hidden {
+    clip: rect(1px, 1px, 1px, 1px) !important;
+    border: 0 !important;
+    -webkit-clip-path: inset(50%) !important;
+    clip-path: inset(50%) !important;
+    height: 1px !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    padding: 0 !important;
+    position: absolute !important;
+    white-space: nowrap !important;
+    width: 1px !important;
+}
+
+.icon {
+    font-family: 'Material Symbols Outlined';
+    font-variation-settings:
+        'FILL' 0,
+        'wght' 200,
+        'GRAD' 0;
+
+    color: var(--color-white);
+    font-size: var(--font-size-xl);
+}
+
+.container {
+    max-width: 70rem;
+    margin: 0 auto;
+    padding: var(--space-xs);
+}
+
+.header__topbar,
+.footer {
+    background-color: var(--color-primary-60);
+}
+
+.topbar {
+    display: grid;
+    grid-template-columns: max-content 1fr max-content;
+    column-gap: var(--space-2xl);
+    padding: var(--space-s) 0;
+
+    align-items: center;
+}
+
+.account {
+    display: flex;
+    gap: var(--space-s);
+}
+
+.search {
+    display: grid;
+    grid-template-columns: auto 1fr;
+
+    background-color: var(--color-white);
+    border-radius: 0.2rem;
+
+    margin: 0 auto;
+    max-width: 20rem;
+}
+
+.search__input {
+    grid-column: 2;
+
+    border: none;
+    border-radius: 0.2rem;
+    margin-left: var(--space-xs);
+}
+
+.search__img {
+    grid-column: 1;
+    grid-row: 1;
+
+    color: var(--color-neutral-80);
+    margin: var(--space-xs);
+}
+
+.header__navbar,
+.filter__section {
+    border-bottom: solid 0.1rem var(--color-neutral-40);
+    margin: var(--space-s) 0;
+}
+
+.filter__link,
+.nav__link,
+.categories__link,
+.banner__btn,
+.account__link {
+    color: var(--color-neutral-80);
+    text-decoration: none;
+}
+
+.nav__link,
+.filter__title {
+    color: var(--color-neutral-60);
+}
+
+.nav__list {
+    display: block;
+
+    overflow: auto;
+    white-space: nowrap;
+
+    padding-bottom: var(--space-s);
+}
+
+.nav__item {
+    display: inline-block;
+    color: var(--color-neutral-80);
+    font-weight: 700;
+}
+
+.nav__item+.nav__item {
+    margin-left: var(--space-xl);
+}
+
+.main__layout {
+    display: flex;
+    gap: var(--space-l);
+}
+
+.filter__title {
+    font-size: var(--font-size-m);
+    font-weight: 700;
+    text-transform: uppercase;
+
+    margin-bottom: var(--space-s);
+}
+
+.filter__item {
+    margin-bottom: var(--space-s);
+}
+
+.banner {
+    display: grid;
+    grid-template-columns: auto;
+    grid-template-rows: auto;
+
+    align-items: center;
+    justify-items: center;
+}
+
+.banner__img {
+    grid-row: 1;
+    grid-column: 1;
+}
+
+.banner__btn {
+    grid-row: 1;
+    grid-column: 1;
+
+    color: var(--color-white);
+    font-size: var(--font-size-l);
+    font-weight: 700;
+
+    background-color: var(--color-primary-60);
+    padding: var(--space-s);
+    border-radius: 0.2rem;
+}
+
+.categories {
+    margin-bottom: var(--space-l);
+}
+
+.categories__cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+
+    justify-items: center;
+    gap: var(--space-s);
+}
+
+.card {
+    margin: var(--space-m);
+}
+
+.card__title {
+    color: var(--color-black);
+    text-align: center;
+    font-weight: 700;
+    margin: var(--space-s) 0;
+}
+
+.categories__cards li {
+    border: var(--color-primary-60) 0.02rem solid;
+    border-radius: 0.2rem;
+}
+
+.footer__list {
+    display: flex;
+    padding: var(--space-m);
+    justify-content: center;
+    gap: var(--space-m);
+}
+
+.footer__link {
+    color: var(--color-white);
+    font-weight: 700;
+}
+
+.footer__item::before {
+    font-size: var(--font-size-l);
+    content: '✅';
+    margin-right: var(--space-xs);
+}
+
+/* --- hovers, transitions enzo */
+
+a:hover {
+    transition: color 0.2s ease-out;
+    color: var(--color-primary-100);
+
+    cursor: pointer;
+}
+
+.account__icon:hover,
+.banner__btn:hover {
+    transition: color 0.2s ease-out;
+    color: var(--color-primary-30);
+}
+
+.filter__link:hover,
+.nav__link:hover {
+    transition: color 0.2s ease-out;
+    color: var(--color-primary-60);
+}
+
+.categories__cards li:hover {
+    transition: scale 0.5s ease-out, border 0.5s ease-out;
+    scale: 105%;
+    border: solid 0.05rem var(--color-neutral-80);
+}
+
+.banner__btn {
+    animation: move 1s infinite alternate-reverse ease-in-out;
+}
+
+@keyframes move {
+    from {
+        rotate: -5deg;
+    }
+
+    to {
+        rotate: 5deg;
+    }
+}
+
+/* de font 'Material Symbols' (already added in html head) is used for all icons. 
+- Declare this font-family on .icon
+- Set the font variations so that the icons are outlined, have a weight of 200 and a grad of 0:
+'FILL'0, 'wght' 200, 'GRAD' 0;
+*/
